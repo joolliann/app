@@ -1,4 +1,4 @@
-import BottomSheet from "@gorhom/bottom-sheet";
+import BottomSheet, { BottomSheetModal } from "@gorhom/bottom-sheet";
 import {
   useBottomSheetOpen,
   useNowPlaying,
@@ -61,9 +61,9 @@ export const Home = () => {
   const color0 = theme.color6?.get();
   const color2 = theme.color2?.get();
 
-  const viewExtraRef = useRef<BottomSheet>();
-  const musicLogsRef = useRef<BottomSheet>();
-  const lyricsSheetRef = useRef<BottomSheet>();
+  const viewExtraRef = useRef<BottomSheetModal>(null);
+  const musicLogsRef = useRef<BottomSheet>(null);
+  const lyricsSheetRef = useRef<BottomSheet>(null);
 
   const bottomSheetOpen = useBottomSheetOpen();
 
@@ -84,8 +84,8 @@ export const Home = () => {
     }
   }, [loaded, timestamp, darkMode]);
 
-  const stackRef = useRef<View>();
-  const imageRef = useRef<Animated.View>();
+  const stackRef = useRef<View>(null);
+  const imageRef = useRef<Animated.View>(null);
 
   const animated = useSharedValue(0);
 
