@@ -52,7 +52,7 @@ const links = [
   {
     name: "Air Schedule",
     icon: Calendar,
-    url: "https://kjhk.org/web/program-schedule/",
+    url: "https://kjhk.org/web/air-schedule/",
   },
   {
     name: "Donate",
@@ -313,7 +313,10 @@ export const ViewExtra = forwardRef<BottomSheetModal>((_, ref) => {
   );
 });
 
-const SheetHandle: FC<BottomSheetHandleProps & { color: string }> = ({ animatedIndex, color }) => {
+const SheetHandle: FC<BottomSheetHandleProps & { color: string }> = ({
+  animatedIndex,
+  color,
+}) => {
   const handleAnimatedStyle = useAnimatedStyle(() => {
     return {
       opacity: interpolate(
